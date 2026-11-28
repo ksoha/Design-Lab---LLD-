@@ -25,6 +25,7 @@ func createPaymentHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Simulate payment processing logic
 	payment := Payment{
 		ID:      len(payments) + 1,
 		OrderID: input.OrderID,
