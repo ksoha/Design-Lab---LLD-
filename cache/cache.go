@@ -21,3 +21,7 @@ func (c *Cache) Get(key string) (string, bool) {
 	value, exists := c.data[key]
 	return value, exists
 }
+
+func (c *Cache) Delete(key string) {
+	delete(c.data, key) //remove the key-value pair from the map
+}
