@@ -9,7 +9,7 @@ type Cache struct {
 	data map[string]Item //map to store key-value pairs
 }
 
-// Item struct stores value ans its expiration time
+// Item struct stores value ans its expiration time : for TTL
 type Item struct {
 	Value      string
 	Expiration time.Time
@@ -21,10 +21,10 @@ func NewCache() *Cache {
 	}
 }
 
-func (c *Cache) Set(key string, value string) {
+func (c *Cache) Set(key string, value string, ttl time.Duration) {
 	c.data[key] = Item{
 		Value:      value,
-		Expiration: time.Now().Add(5 * time.Minute), //set expiration time to 5 minutes from now
+		Expiration: time.Now().Add(ttl), //set expiration time to 5 minutes from now
 	}
 }
 
