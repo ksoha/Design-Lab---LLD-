@@ -10,3 +10,10 @@ type Node struct {
 	prev *Node  //pointer to the previous node in the linked list
 	next *Node  //pointer to the next node in the linked list
 }
+
+type LRU struct {
+	capacity int              //maximum number of entries the cache can hold
+	item     map[string]*Node //map that stores the key to its corresponding node for fast lookup
+	head     *Node            //points to the most recently used node MRU
+	tail     *Node            //points to the least recently used node LRU
+}
