@@ -17,3 +17,28 @@ type LRU struct {
 	head     *Node            //points to the most recently used node MRU
 	tail     *Node            //points to the least recently used node LRU
 }
+
+func NewLRU(capacity int) *LRU {
+	return &LRU{
+		capacity: capacity,
+		item:     make(map[string]*Node),
+	}
+}
+
+//function to add a node to the front because
+//Head : most recently used (MRU)
+//Tail : least recently used (LRU)
+
+func (l *LRU) addToFront(node *Node) {
+
+	node.prev = nil
+	node.next = l.head
+	if l.head != nil { //
+		l.head.prev = node
+	} else {
+		l.tail = node
+	}
+
+	l.head = node
+
+}
