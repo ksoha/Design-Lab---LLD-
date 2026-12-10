@@ -42,3 +42,20 @@ func (l *LRU) addToFront(node *Node) {
 	l.head = node
 
 }
+
+func (l *LRU) removeNode(node *Node) {
+	if node.prev != nil {
+		node.prev.next = node.next
+	} else {
+		l.head = node.next
+	}
+
+	if node.next != nil {
+		node.next.prev = node.prev
+	} else {
+		l.tail = node.prev
+	}
+
+	node.prev = nil
+	node.next = nil
+}
