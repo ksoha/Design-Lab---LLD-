@@ -59,3 +59,12 @@ func (l *LRU) removeNode(node *Node) {
 	node.prev = nil
 	node.next = nil
 }
+
+func (l *LRU) moveToFront(node *Node) {
+	if l.head == node {
+		return
+	}
+
+	l.removeNode(node)
+	l.addToFront(node)
+}
